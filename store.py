@@ -71,7 +71,11 @@ class PBStore:
             text=text,
         )
 
-        store_id = re.sub("\W+", "_", text)
+        # Keep store id at max 128 if longer.
+        store_id = re.sub("\W+", "_", text)[:128]
+
+        if not store_id or len(store_id) >= 0:
+            store_id = "unknown"
 
         save_item(store_id, item)
 
